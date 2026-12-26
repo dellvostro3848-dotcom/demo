@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investify — Digital Financial Literacy &amp; Investment Simulator</title>
+  <meta
+    name="description"
+    content="BBA Final-Year Project: Institutional-style Digital Financial Literacy and Investment Simulator featuring login authentication, famous sample stocks, custom capital deposits, portfolio risk analytics, goals planner, and learning academy."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =================================================================
+       1. LOGIN / REGISTER AUTHENTICATION PAGE
+       Shown first until a student signs in or creates an account
+       ================================================================= -->
+  <section class="auth-screen" id="authScreen" aria-label="Account authentication">
+    <div class="auth-layout">
+      <!-- Left Institutional Branding Panel -->
+      <div class="auth-brand-panel">
+        <div class="auth-brand-top">
+          <div class="brand-logo">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+                <path d="M8 14l3-3 2 2 4-4"></path>
+                <path d="M14 9h3v3"></path>
+              </svg>
+            </span>
+            <div>
+              <strong class="brand-name">Invest<span class="text-emerald">ify</span></strong>
+              <span class="brand-sub">BBA Final-Year Project Edition</span>
+            </div>
+          </div>
+
+          <span class="auth-pill">Academic Simulation Platform &bull; Stage 1</span>
+          <h1 class="auth-headline">Digital Financial Literacy &amp; Investment Simulator</h1>
+          <p class="auth-desc">
+            A modern banking-grade learning workspace designed to explore famous Indian &amp; global companies,
+            manage any custom virtual capital amount, analyze portfolio risk, and master wealth-building fundamentals.
+          </p>
+
+          <div class="auth-features">
+            <div class="auth-feature-item">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>16 Famous Stocks (Sample Data)</strong>
+                <p>Reliance, TCS, HDFC Bank, Infosys, Apple, Microsoft, NVIDIA, Tesla &amp; more.</p>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Enter Any Custom Amount</strong>
+                <p>Set custom capital, deposit/withdraw funds, and trade by exact ₹/$ amount or shares.</p>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Risk Score, Compare Tool &amp; Goals</strong>
+                <p>Diversification analyzer, side-by-side stock comparison, CSV export &amp; printable report.</p>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Video Studio, Flashcards &amp; Exam</strong>
+                <p>Narrated animated explainers, YouTube guides, 3D flashcards, case studies &amp; certificate.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="auth-disclaimer">
+          <strong>Educational Disclaimer:</strong> All prices, indices, and returns are realistic simulated sample data.
+          No real money, live stock exchanges, or server credentials are used in Stage 1.
+        </p>
+      </div>
+
+      <!-- Right Auth Form Card -->
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="auth-tab active" id="authTabLogin" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" id="authTabRegister" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <!-- SIGN IN FORM -->
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="auth-form-head">
+              <h2>Welcome Back</h2>
+              <p>Sign in with your username and password to access your simulator workspace.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input type="text" id="loginUsername" class="form-control" placeholder="e.g., bba_student" autocomplete="username" required />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="password-field">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="eye-btn" data-toggle-pass="loginPassword" aria-label="Show or hide password">Show</button>
+              </div>
+            </div>
+
+            <div class="auth-row-between">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Keep me signed in</span>
+              </label>
+              <span class="auth-stage-note">Local Demo Auth</span>
+            </div>
+
+            <p class="form-error" id="loginError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In to Dashboard</button>
+
+            <div class="demo-cred-box">
+              <div>
+                <span class="mini-label">Demo Student Account</span>
+                <p>Username: <code>bba_student</code> &bull; Password: <code>Investify@2026</code></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="fillDemoBtn">Auto-Fill &amp; Login</button>
+            </div>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="registerForm" class="auth-form" novalidate hidden>
+            <div class="auth-form-head">
+              <h2>Create Student Account</h2>
+              <p>Start with any custom virtual capital amount you choose.</p>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regFullName">Full Name</label>
+                <input type="text" id="regFullName" class="form-control" placeholder="e.g., Priya Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" class="form-control" placeholder="e.g., priya_bba" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regPassword">Password</label>
+                <div class="password-field">
+                  <input type="password" id="regPassword" class="form-control" placeholder="Min. 6 characters" required />
+                  <button type="button" class="eye-btn" data-toggle-pass="regPassword" aria-label="Show or hide password">Show</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="regConfirm">Confirm Password</label>
+                <input type="password" id="regConfirm" class="form-control" placeholder="Re-enter password" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regCapital">Starting Virtual Capital (₹) — Enter Any Amount</label>
+              <input type="number" id="regCapital" class="form-control tabular-nums" value="500000" min="100" step="any" required />
+              <div class="quick-chip-row">
+                <button type="button" class="mini-chip" data-reg-cap="100000">₹1 Lakh</button>
+                <button type="button" class="mini-chip" data-reg-cap="500000">₹5 Lakh</button>
+                <button type="button" class="mini-chip" data-reg-cap="1000000">₹10 Lakh</button>
+                <button type="button" class="mini-chip" data-reg-cap="10000000">₹1 Crore</button>
+              </div>
+            </div>
+
+            <p class="form-error" id="registerError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account &amp; Launch</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       2. MAIN APPLICATION SHELL (Sidebar + Topbar + Multi-View Workspace)
+       ================================================================= -->
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+            <path d="M8 14l3-3 2 2 4-4"></path>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand-name-sm">Invest<span class="text-emerald">ify</span></strong>
+          <small>Investment Simulator</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <span class="nav-section-label">WORKSPACE</span>
+        <button type="button" class="side-link active" data-view="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="side-link" data-view="markets">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Famous Markets</span>
+          <span class="side-badge">16</span>
+        </button>
+        <button type="button" class="side-link" data-view="simulator">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>Trading Desk</span>
+        </button>
+        <button type="button" class="side-link" data-view="portfolio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Portfolio &amp; Ledger</span>
+        </button>
+
+        <span class="nav-section-label">INSIGHTS &amp; PLANNING</span>
+        <button type="button" class="side-link" data-view="analytics">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>Risk &amp; Analytics</span>
+        </button>
+        <button type="button" class="side-link" data-view="goals">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Capital &amp; Goals</span>
+        </button>
+
+        <span class="nav-section-label">EDUCATION</span>
+        <button type="button" class="side-link" data-view="academy">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Learning Academy</span>
+          <span class="side-badge green" id="sideProgressBadge">0/8</span>
+        </button>
+        <button type="button" class="side-link" data-view="calculators">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+          <span>Calculators</span>
+        </button>
+      </nav>
+
+      <!-- Bottom User Profile & Logout -->
+      <div class="sidebar-user">
+        <div class="user-card">
+          <span class="user-avatar" id="userAvatar">BS</span>
+          <div class="user-info">
+            <strong id="userDisplayName">Student</strong>
+            <small id="userDisplayHandle">@bba_student</small>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn" title="Sign out of your simulator account">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE COLUMN -->
+    <div class="workspace">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Executive Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Simulated banking-grade portfolio overview &bull; Sample data only</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Stock Quick Search -->
+          <div class="global-search">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalStockSearch" list="stockDatalist" placeholder="Jump to stock (e.g. TCS, AAPL)..." aria-label="Quick stock lookup" />
+            <datalist id="stockDatalist"></datalist>
+          </div>
+
+          <!-- Currency Switch -->
+          <button type="button" class="currency-toggle" id="currencyToggleBtn" title="Switch display currency between INR and USD">
+            <span id="currencyFlag">₹ INR</span>
+          </button>
+
+          <!-- Virtual Cash Quick Button (opens Capital Modal) -->
+          <button type="button" class="cash-header-btn" id="openCapitalModalBtn" title="Deposit, withdraw, or set any virtual cash amount">
+            <span class="mini-label-inline">Cash</span>
+            <strong class="tabular-nums" id="headerCashValue">₹0.00</strong>
+            <span class="plus-badge">+</span>
+          </button>
+
+          <!-- Market Tick Controls -->
+          <button type="button" class="btn btn-secondary btn-sm" id="simulateTickBtn" title="Simulate realistic price movement across all 16 stocks">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Tick Prices
+          </button>
+          <label class="toggle-chip" for="autoTickToggle" title="Auto-update sample market every 5 seconds">
+            <input type="checkbox" id="autoTickToggle" />
+            <span>Live Sim</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Scrolling Sample Market Ticker Strip -->
+      <div class="ticker-bar" aria-label="Simulated market ticker">
+        <div class="ticker-label">SAMPLE FEED</div>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+      </div>
+
+      <!-- Views Container -->
+      <main class="view-container">
+        <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+        <section class="view active" id="view-overview">
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow-light">Academic Simulation Mode &bull; No Real Money</span>
+              <h2 id="welcomeHeading">Welcome to Investify</h2>
+              <p>Trade 16 famous Indian &amp; global companies (sample prices), deposit any custom amount, and track institutional-grade portfolio analytics.</p>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="btn btn-primary" data-jump-view="simulator">Open Trading Desk</button>
+              <button type="button" class="btn btn-ghost-light" id="bannerAddCashBtn">Add / Set Capital</button>
+              <button type="button" class="btn btn-ghost-light" id="printReportBtn">Print Report</button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>Virtual Cash Balance</span>
+                <span class="kpi-icon navy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+              </div>
+              <p class="kpi-value tabular-nums" id="kpiCash">₹0.00</p>
+              <div class="kpi-meta"><span class="badge badge-neutral">Buying Power</span><span id="kpiCashPct">0% of portfolio</span></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>Total Investments</span>
+                <span class="kpi-icon blue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              </div>
+              <p class="kpi-value tabular-nums" id="kpiInvested">₹0.00</p>
+              <div class="kpi-meta"><span class="badge badge-blue" id="kpiCostBadge">Cost: ₹0.00</span><span id="kpiHoldingCount">0 stocks</span></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>Total Profit / Loss</span>
+                <span class="kpi-icon green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>
+              </div>
+              <p class="kpi-value tabular-nums" id="kpiPL">₹0.00</p>
+              <div class="kpi-meta"><span class="badge badge-green" id="kpiPLPct">+0.00%</span><span>Unrealized + Realized</span></div>
+            </article>
+
+            <article class="kpi-card featured">
+              <div class="kpi-top">
+                <span>Total Net Worth</span>
+                <span class="kpi-icon light"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              </div>
+              <p class="kpi-value tabular-nums" id="kpiNetWorth">₹0.00</p>
+              <div class="kpi-meta"><span class="badge badge-green-solid" id="kpiReturnBadge">Return: 0.00%</span><span>vs Total Deposited</span></div>
+            </article>
+          </div>
+
+          <!-- Indices Strip -->
+          <div class="indices-grid" id="overviewIndices"></div>
+
+          <!-- Charts Row -->
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Portfolio Value Trajectory</h3>
+                  <p class="card-sub">Simulated account equity curve across your chosen timeframe</p>
+                </div>
+                <div class="tf-group" id="portfolioTimeframes">
+                  <button type="button" class="tf-btn" data-tf="7D">7D</button>
+                  <button type="button" class="tf-btn active" data-tf="1M">1M</button>
+                  <button type="button" class="tf-btn" data-tf="3M">3M</button>
+                  <button type="button" class="tf-btn" data-tf="1Y">1Y</button>
+                </div>
+              </div>
+              <div class="chart-wrap" id="portfolioChartWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Asset Allocation</h3>
+                  <p class="card-sub">Cash vs. sector exposure</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div id="allocationDonut"></div>
+                <ul class="legend-list" id="allocationLegend"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Insight Row: Health Score + Top Movers + Watchlist -->
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Portfolio Health Score</h3>
+                  <p class="card-sub">Auto-calculated risk &amp; balance grade</p>
+                </div>
+              </div>
+              <div class="health-mini">
+                <div class="health-ring" id="overviewHealthRing">0</div>
+                <div>
+                  <strong class="health-grade" id="overviewHealthGrade">Balanced</strong>
+                  <p class="card-sub" id="overviewHealthTip">Invest across 3+ sectors to strengthen your score.</p>
+                  <button type="button" class="link-btn" data-jump-view="analytics">View full risk lab &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Top Market Movers</h3>
+                  <p class="card-sub">Biggest sample gainers today</p>
+                </div>
+              </div>
+              <ul class="compact-list" id="topMoversList"></ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>My Watchlist</h3>
+                  <p class="card-sub">Starred stocks for quick tracking</p>
+                </div>
+                <button type="button" class="link-btn" data-jump-view="markets">Manage &rarr;</button>
+              </div>
+              <ul class="compact-list" id="watchlistMiniList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: FAMOUS MARKETS ==================== -->
+        <section class="view" id="view-markets">
+          <div class="card">
+            <div class="market-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="marketSearch" placeholder="Search Reliance, TCS, Apple, NVIDIA, Tesla..." />
+              </div>
+              <div class="filter-controls">
+                <select id="exchangeFilter" class="form-control form-sm">
+                  <option value="All">All Markets (16)</option>
+                  <option value="NSE">Indian Famous (NSE Sample)</option>
+                  <option value="NASDAQ">Global Famous (NASDAQ Sample)</option>
+                  <option value="WATCHLIST">★ Watchlist Only</option>
+                </select>
+                <select id="sectorFilter" class="form-control form-sm">
+                  <option value="All">All Sectors</option>
+                  <option value="Energy & Conglomerate">Energy &amp; Conglomerate</option>
+                  <option value="IT & Software">IT &amp; Software</option>
+                  <option value="Banking & Finance">Banking &amp; Finance</option>
+                  <option value="Automotive & EV">Automotive &amp; EV</option>
+                  <option value="Consumer & FMCG">Consumer &amp; FMCG</option>
+                  <option value="Telecom">Telecom</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Semiconductors & AI">Semiconductors &amp; AI</option>
+                </select>
+                <select id="marketSort" class="form-control form-sm">
+                  <option value="gainers">Top Gainers</option>
+                  <option value="losers">Top Losers</option>
+                  <option value="name">A–Z</option>
+                  <option value="priceDesc">Price: High → Low</option>
+                  <option value="priceAsc">Price: Low → High</option>
+                  <option value="peAsc">Lowest P/E</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="text-center" style="width:44px;">Watch</th>
+                    <th>Famous Company</th>
+                    <th>Market</th>
+                    <th>Sector</th>
+                    <th class="text-right">Sample Price</th>
+                    <th class="text-right">Day Change</th>
+                    <th class="text-center">7D Trend</th>
+                    <th class="text-right">P/E</th>
+                    <th>Rating</th>
+                    <th class="text-right">Trade</th>
+                  </tr>
+                </thead>
+                <tbody id="marketTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Unique Extra Feature: Side-by-Side Stock Comparison Tool -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-tag">Academic Research Tool</span>
+                <h3>Compare Two Famous Stocks Side-by-Side</h3>
+                <p class="card-sub">Evaluate P/E ratio, ROE, dividend yield, 52W range, and analyst ratings before investing.</p>
+              </div>
+              <div class="compare-selects">
+                <select id="compareStockA" class="form-control form-sm"></select>
+                <span class="vs-pill">VS</span>
+                <select id="compareStockB" class="form-control form-sm"></select>
+              </div>
+            </div>
+            <div id="compareResultGrid" class="compare-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: TRADING DESK ==================== -->
+        <section class="view" id="view-simulator">
+          <div class="sim-layout">
+            <!-- Order Ticket -->
+            <div class="card trade-ticket">
+              <div class="trade-side-tabs">
+                <button type="button" class="trade-tab active buy" id="tabBuy">BUY</button>
+                <button type="button" class="trade-tab sell" id="tabSell">SELL</button>
+              </div>
+
+              <form id="tradeForm" novalidate>
+                <div class="form-group">
+                  <label for="stockSelect">Famous Company (Sample Price)</label>
+                  <select id="stockSelect" class="form-control"></select>
+                </div>
+
+                <div class="ticket-stats-row">
+                  <div>
+                    <span class="mini-label">Current Price</span>
+                    <strong class="tabular-nums" id="ticketPrice">₹0.00</strong>
+                  </div>
+                  <div class="text-right">
+                    <span class="mini-label">You Own</span>
+                    <strong class="tabular-nums" id="ticketOwned">0 shares</strong>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="orderType">Order Type</label>
+                    <select id="orderType" class="form-control">
+                      <option value="MARKET">Market (Instant)</option>
+                      <option value="LIMIT">Limit Order (Pending)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="inputMode">Enter Order By</label>
+                    <select id="inputMode" class="form-control">
+                      <option value="AMOUNT">Exact Amount (₹/$)</option>
+                      <option value="SHARES">Share Quantity</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Limit Price (shown only for Limit Orders) -->
+                <div class="form-group" id="limitPriceGroup" hidden>
+                  <label for="limitPriceInput">Target Limit Price</label>
+                  <input type="number" id="limitPriceInput" class="form-control tabular-nums" min="1" step="any" placeholder="Enter your target price" />
+                </div>
+
+                <!-- Amount OR Shares Input -->
+                <div class="form-group" id="orderAmountGroup">
+                  <label for="orderAmountInput" id="orderAmountLabel">Investment Amount (Enter ANY amount)</label>
+                  <input type="number" id="orderAmountInput" class="form-control tabular-nums" min="1" step="any" value="25000" />
+                  <div class="quick-chip-row">
+                    <button type="button" class="mini-chip" data-order-amt="5000">5k</button>
+                    <button type="button" class="mini-chip" data-order-amt="25000">25k</button>
+                    <button type="button" class="mini-chip" data-order-amt="100000">1L</button>
+                    <button type="button" class="mini-chip" id="amtMaxBtn">Max Cash</button>
+                  </div>
+                </div>
+
+                <div class="form-group" id="orderQtyGroup" hidden>
+                  <label for="orderQtyInput">Quantity (Whole Shares)</label>
+                  <input type="number" id="orderQtyInput" class="form-control tabular-nums" min="1" step="1" value="5" />
+                  <div class="quick-chip-row">
+                    <button type="button" class="mini-chip" data-order-qty="1">1</button>
+                    <button type="button" class="mini-chip" data-order-qty="5">5</button>
+                    <button type="button" class="mini-chip" data-order-qty="10">10</button>
+                    <button type="button" class="mini-chip" id="qtyMaxBtn">Max</button>
+                  </div>
+                </div>
+
+                <label class="checkbox-inline fee-toggle">
+                  <input type="checkbox" id="realisticFeesToggle" checked />
+                  <span>Apply realistic brokerage/STT estimate (0.10%)</span>
+                </label>
+
+                <div class="order-summary">
+                  <div class="summary-row"><span>Calculated Shares</span><strong class="tabular-nums" id="sumShares">0</strong></div>
+                  <div class="summary-row"><span>Trade Subtotal</span><strong class="tabular-nums" id="sumSubtotal">₹0.00</strong></div>
+                  <div class="summary-row"><span>Est. Charges (STT/Brokerage)</span><strong class="tabular-nums" id="sumCharges">₹0.00</strong></div>
+                  <div class="summary-row total"><span id="sumNetLabel">Total Payable</span><strong class="tabular-nums" id="sumTotal">₹0.00</strong></div>
+                  <div class="summary-row"><span id="sumPostLabel">Cash Remaining</span><strong class="tabular-nums" id="sumPostCash">₹0.00</strong></div>
+                </div>
+
+                <p class="form-error" id="tradeError" role="alert" hidden></p>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitOrderBtn">Place Buy Order</button>
+              </form>
+            </div>
+
+            <!-- Selected Stock Deep-Dive Panel -->
+            <div class="card stock-deep-dive">
+              <div class="deep-header">
+                <div>
+                  <div class="pill-row">
+                    <span class="ticker-badge" id="detailTicker">RELIANCE</span>
+                    <span class="badge badge-blue" id="detailExchange">NSE Sample</span>
+                    <span class="sector-pill" id="detailSector">Energy &amp; Conglomerate</span>
+                    <span class="badge badge-green" id="detailRating">Strong Buy</span>
+                  </div>
+                  <h2 id="detailName">Reliance Industries Ltd.</h2>
+                  <p class="card-sub" id="detailDesc"></p>
+                </div>
+                <div class="text-right">
+                  <p class="big-price tabular-nums" id="detailPrice">₹0.00</p>
+                  <span class="badge badge-green" id="detailChange">+0.00%</span>
+                </div>
+              </div>
+
+              <div class="chart-wrap stock-chart-box" id="selectedStockChart"></div>
+
+              <!-- 52-Week High/Low Range Bar -->
+              <div class="range-box">
+                <div class="range-labels">
+                  <span>52W Low: <strong class="tabular-nums" id="detailLow52">₹0</strong></span>
+                  <span>Current Position in 52W Range</span>
+                  <span>52W High: <strong class="tabular-nums" id="detailHigh52">₹0</strong></span>
+                </div>
+                <div class="range-track"><span class="range-marker" id="detailRangeMarker" style="left:50%"></span></div>
+              </div>
+
+              <!-- Institutional Fundamentals Grid -->
+              <div class="fundamentals-grid">
+                <div class="fund-item"><span>Market Cap (Sim)</span><strong id="detailCap">—</strong></div>
+                <div class="fund-item"><span>P/E Ratio</span><strong class="tabular-nums" id="detailPE">—</strong></div>
+                <div class="fund-item"><span>EPS (TTM)</span><strong class="tabular-nums" id="detailEPS">—</strong></div>
+                <div class="fund-item"><span>ROE (%)</span><strong class="tabular-nums" id="detailROE">—</strong></div>
+                <div class="fund-item"><span>Div. Yield</span><strong class="tabular-nums" id="detailYield">—</strong></div>
+                <div class="fund-item"><span>Debt / Equity</span><strong class="tabular-nums" id="detailDebt">—</strong></div>
+                <div class="fund-item"><span>Beta (Volatility)</span><strong class="tabular-nums" id="detailBeta">—</strong></div>
+                <div class="fund-item"><span>Risk Profile</span><strong id="detailRisk">—</strong></div>
+              </div>
+
+              <div class="analyst-note">
+                <strong>Educational Analyst Summary:</strong> <span id="detailNote"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: PORTFOLIO & LEDGER ==================== -->
+        <section class="view" id="view-portfolio">
+          <div class="card">
+            <div class="card-header">
+              <div class="sub-tabs" id="portfolioSubTabs">
+                <button type="button" class="sub-tab active" data-subpanel="holdingsPanel">My Holdings <span class="count-pill" id="holdingsCountPill">0</span></button>
+                <button type="button" class="sub-tab" data-subpanel="pendingOrdersPanel">Pending Limit Orders <span class="count-pill" id="pendingCountPill">0</span></button>
+                <button type="button" class="sub-tab" data-subpanel="ledgerPanel">Full Ledger &amp; History <span class="count-pill" id="ledgerCountPill">0</span></button>
+              </div>
+              <div class="action-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV Statement</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="simulateDividendBtn">Credit Sample Dividends</button>
+              </div>
+            </div>
+
+            <div class="subpanel active" id="holdingsPanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Company</th>
+                      <th class="text-right">Shares</th>
+                      <th class="text-right">Avg Cost</th>
+                      <th class="text-right">Current Price</th>
+                      <th class="text-right">Market Value</th>
+                      <th class="text-right">Weight</th>
+                      <th class="text-right">Unrealized P&amp;L</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="holdingsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="subpanel" id="pendingOrdersPanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Created</th>
+                      <th>Side</th>
+                      <th>Company</th>
+                      <th class="text-right">Shares</th>
+                      <th class="text-right">Target Price</th>
+                      <th class="text-right">Current Price</th>
+                      <th class="text-right">Status / Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pendingOrdersBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="subpanel" id="ledgerPanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date &amp; Time</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                      <th class="text-right">Shares</th>
+                      <th class="text-right">Price</th>
+                      <th class="text-right">Charges</th>
+                      <th class="text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: RISK & ANALYTICS LAB ==================== -->
+        <section class="view" id="view-analytics">
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="section-tag">Unique BBA Feature</span>
+                  <h3>Portfolio Health &amp; Diversification Analyzer</h3>
+                  <p class="card-sub">Rule-based academic assessment of concentration risk, cash cushion, and sector balance.</p>
+                </div>
+              </div>
+              <div class="analytics-hero">
+                <div class="health-ring large" id="analyticsHealthRing">0</div>
+                <div class="analytics-summary">
+                  <h4 id="analyticsHealthTitle">Portfolio Assessment</h4>
+                  <p id="analyticsHealthDesc"></p>
+                  <div class="mini-metrics-row">
+                    <div><span>Diversification</span><strong id="metricDivScore">0 / 40</strong></div>
+                    <div><span>Concentration Safety</span><strong id="metricConcScore">0 / 30</strong></div>
+                    <div><span>Cash Cushion</span><strong id="metricCashScore">0 / 30</strong></div>
+                    <div><span>Est. Portfolio Beta</span><strong id="metricBeta">0.00</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="insight-list" id="riskInsightsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Performance Breakdown</h3>
+                  <p class="card-sub">Capital summary for viva presentation</p>
+                </div>
+              </div>
+              <ul class="stat-breakdown-list" id="perfBreakdownList"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Sector Exposure Breakdown</h3>
+                <p class="card-sub">Visual weight of every industry represented in your holdings</p>
+              </div>
+            </div>
+            <div class="exposure-bars" id="sectorExposureBars"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: CAPITAL & GOALS ==================== -->
+        <section class="view" id="view-goals">
+          <div class="grid-2">
+            <!-- Custom Virtual Wallet Manager -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="section-tag">Custom Funds</span>
+                  <h3>Virtual Capital Manager</h3>
+                  <p class="card-sub">Enter ANY amount you want to deposit, withdraw, or reset as your balance.</p>
+                </div>
+              </div>
+              <div class="wallet-highlight">
+                <div><span>Current Cash Balance</span><strong class="tabular-nums" id="walletCashDisplay">₹0.00</strong></div>
+                <div><span>Total Deposited (Net)</span><strong class="tabular-nums" id="walletDepositedDisplay">₹0.00</strong></div>
+              </div>
+              <form id="walletForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="walletAction">Action</label>
+                    <select id="walletAction" class="form-control">
+                      <option value="DEPOSIT">Deposit Virtual Cash</option>
+                      <option value="WITHDRAW">Withdraw Virtual Cash</option>
+                      <option value="SET">Set Exact Cash Balance</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="walletAmount">Amount (₹) — Any Value</label>
+                    <input type="number" id="walletAmount" class="form-control tabular-nums" value="250000" min="1" step="any" required />
+                  </div>
+                </div>
+                <div class="quick-chip-row" style="margin-bottom:14px;">
+                  <button type="button" class="mini-chip" data-wallet-amt="50000">₹50K</button>
+                  <button type="button" class="mini-chip" data-wallet-amt="250000">₹2.5L</button>
+                  <button type="button" class="mini-chip" data-wallet-amt="1000000">₹10L</button>
+                  <button type="button" class="mini-chip" data-wallet-amt="5000000">₹50L</button>
+                  <button type="button" class="mini-chip" data-wallet-amt="10000000">₹1Cr</button>
+                </div>
+                <p class="form-error" id="walletError" role="alert" hidden></p>
+                <button type="submit" class="btn btn-primary btn-block">Update Virtual Balance</button>
+              </form>
+            </div>
+
+            <!-- Financial Goals Planner -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="section-tag">Goal-Based Investing</span>
+                  <h3>Add Financial Goal</h3>
+                  <p class="card-sub">Track life goals against your simulated net worth &amp; calculate required monthly SIP.</p>
+                </div>
+              </div>
+              <form id="goalForm" novalidate>
+                <div class="form-group">
+                  <label for="goalName">Goal Title</label>
+                  <input type="text" id="goalName" class="form-control" placeholder="e.g., MBA Tuition / First Car / House Down Payment" required />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="goalTarget">Target Amount (₹)</label>
+                    <input type="number" id="goalTarget" class="form-control tabular-nums" value="1000000" min="1000" step="any" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="goalYears">Timeline (Years)</label>
+                    <input type="number" id="goalYears" class="form-control tabular-nums" value="5" min="1" max="40" step="1" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Goal Tracker</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="goals-grid" id="goalsGrid"></div>
+        </section>
+
+        <!-- ==================== VIEW 7: INVESTIFY ACADEMY ==================== -->
+        <section class="view" id="view-academy">
+          <div class="card academy-banner">
+            <div class="academy-intro">
+              <span class="section-tag">Investify Multimedia Academy</span>
+              <h3>Learn Through Videos, Flashcards, Case Studies &amp; Exams</h3>
+              <p class="card-sub">Watch animated narrated explainers (offline-ready) with curated YouTube/Varsity videos, flip 3D flashcards, solve BBA case studies, and earn XP.</p>
+              <div class="xp-stats-row">
+                <span class="xp-pill" id="academyXpPill">0 XP</span>
+                <span class="rank-pill" id="academyRankPill">Novice Investor</span>
+                <span class="meta-chip" id="academyVideosCount">0/6 Videos</span>
+                <span class="meta-chip" id="academyCardsCount">0/12 Cards</span>
+              </div>
+            </div>
+            <div class="academy-progress">
+              <div class="progress-row"><span id="academyProgressText">0 / 8 Modules Completed</span><strong id="academyProgressPct">0%</strong></div>
+              <div class="progress-bar"><div class="progress-fill" id="academyProgressFill" style="width:0%"></div></div>
+              <button type="button" class="btn btn-primary btn-sm" id="openCertificateBtn">Preview Certificate</button>
+            </div>
+          </div>
+
+          <!-- Academy Sub-Navigation Tabs -->
+          <div class="card academy-tabs-card">
+            <div class="sub-tabs" id="academySubTabs" role="tablist" aria-label="Academy sections">
+              <button type="button" class="sub-tab active" data-acad-panel="acadVideos" role="tab">🎬 Video Studio <span class="count-pill">6</span></button>
+              <button type="button" class="sub-tab" data-acad-panel="acadModules" role="tab">📚 Modules &amp; Lessons <span class="count-pill">8</span></button>
+              <button type="button" class="sub-tab" data-acad-panel="acadFlashcards" role="tab">🃏 3D Flashcards <span class="count-pill">12</span></button>
+              <button type="button" class="sub-tab" data-acad-panel="acadQuiz" role="tab">🏆 Mastery Exam <span class="count-pill">10Q</span></button>
+              <button type="button" class="sub-tab" data-acad-panel="acadCases" role="tab">💼 BBA Case Studies <span class="count-pill">3</span></button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Video Studio -->
+          <div class="acad-panel active" id="acadVideos">
+            <div class="video-info-strip">
+              <span><strong>Interactive Offline Video Player + Voice Narration:</strong> Click any thumbnail to launch our animated narrated lecture inside Investify, or open the curated YouTube / Zerodha Varsity video link!</span>
+            </div>
+            <div class="video-grid" id="videoGrid"></div>
+          </div>
+
+          <!-- Panel 2: Structured Modules -->
+          <div class="acad-panel" id="acadModules">
+            <div class="filter-pills" id="learnFilters" style="margin-bottom:14px;">
+              <button type="button" class="pill-btn active" data-learn-cat="All">All (8)</button>
+              <button type="button" class="pill-btn" data-learn-cat="Basics">Basics</button>
+              <button type="button" class="pill-btn" data-learn-cat="Investing">Investing</button>
+              <button type="button" class="pill-btn" data-learn-cat="Analysis">Analysis &amp; Risk</button>
+              <button type="button" class="pill-btn" data-learn-cat="Tax & Ethics">Tax &amp; Ethics</button>
+            </div>
+            <div class="modules-grid" id="modulesGrid"></div>
+          </div>
+
+          <!-- Panel 3: 3D Flip Flashcards -->
+          <div class="acad-panel" id="acadFlashcards">
+            <div class="card flashcard-stage">
+              <div class="card-header">
+                <div>
+                  <h3>Interactive 3D Finance Flashcards</h3>
+                  <p class="card-sub">Click the card to flip between the term and its plain-English definition + formula.</p>
+                </div>
+                <span class="badge badge-blue" id="flashcardCounter">Card 1 of 12</span>
+              </div>
+              <div class="flashcard-perspective">
+                <div class="flashcard" id="flashcardEl" role="button" tabindex="0" aria-label="Flip flashcard">
+                  <div class="fc-face fc-front">
+                    <span class="sector-pill" id="fcCategory">Valuation</span>
+                    <h2 id="fcTerm">P/E Ratio</h2>
+                    <small class="fc-hint">Click card (or press Space) to reveal answer ↻</small>
+                  </div>
+                  <div class="fc-face fc-back">
+                    <span class="badge badge-green">Definition &amp; Formula</span>
+                    <p id="fcDef"></p>
+                    <div class="fc-formula" id="fcExample"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard-controls">
+                <button type="button" class="btn btn-secondary" id="fcPrevBtn">&larr; Previous</button>
+                <button type="button" class="btn btn-secondary" id="fcShuffleBtn">Shuffle</button>
+                <button type="button" class="btn btn-primary" id="fcMasterBtn">Mark Mastered (+15 XP)</button>
+                <button type="button" class="btn btn-secondary" id="fcNextBtn">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: 10-Question Mastery Exam -->
+          <div class="acad-panel" id="acadQuiz">
+            <div class="card exam-card" id="examContainer"></div>
+          </div>
+
+          <!-- Panel 5: Real-World BBA Case Studies -->
+          <div class="acad-panel" id="acadCases">
+            <div class="cases-grid" id="casesGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: CALCULATORS ==================== -->
+        <section class="view" id="view-calculators">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-tag">Quantitative Tools</span>
+                <h3>Financial Planning Calculators</h3>
+                <p class="card-sub">Enter any custom amount to model SIP compounding, inflation-adjusted lump sums, or loan EMIs.</p>
+              </div>
+              <div class="sub-tabs" id="calcTabs">
+                <button type="button" class="sub-tab active" data-calc="sip">Monthly SIP</button>
+                <button type="button" class="sub-tab" data-calc="lumpsum">Lump Sum &amp; Inflation</button>
+                <button type="button" class="sub-tab" data-calc="emi">Loan EMI</button>
+              </div>
+            </div>
+
+            <!-- SIP Calculator -->
+            <div class="calc-panel active" id="calc-sip">
+              <div class="grid-2">
+                <div class="calc-inputs">
+                  <div class="form-group">
+                    <label for="sipMonthly">Monthly Investment (₹)</label>
+                    <input type="number" id="sipMonthly" class="form-control tabular-nums" value="10000" min="100" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="sipRate">Expected Annual Return (%)</label>
+                    <input type="number" id="sipRate" class="form-control tabular-nums" value="12" min="1" max="40" step="0.1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="sipYears">Time Horizon (Years)</label>
+                    <input type="number" id="sipYears" class="form-control tabular-nums" value="10" min="1" max="50" step="1" />
+                  </div>
+                </div>
+                <div class="calc-result-box" id="sipResultBox"></div>
+              </div>
+            </div>
+
+            <!-- Lump Sum + Inflation Calculator -->
+            <div class="calc-panel" id="calc-lumpsum">
+              <div class="grid-2">
+                <div class="calc-inputs">
+                  <div class="form-group">
+                    <label for="lsPrincipal">One-Time Amount (₹)</label>
+                    <input type="number" id="lsPrincipal" class="form-control tabular-nums" value="500000" min="100" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="lsRate">Expected Annual Return (%)</label>
+                    <input type="number" id="lsRate" class="form-control tabular-nums" value="12" min="1" max="40" step="0.1" />
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="lsInflation">Inflation Rate (%)</label>
+                      <input type="number" id="lsInflation" class="form-control tabular-nums" value="6" min="0" max="20" step="0.1" />
+                    </div>
+                    <div class="form-group">
+                      <label for="lsYears">Duration (Years)</label>
+                      <input type="number" id="lsYears" class="form-control tabular-nums" value="10" min="1" max="50" step="1" />
+                    </div>
+                  </div>
+                </div>
+                <div class="calc-result-box" id="lsResultBox"></div>
+              </div>
+            </div>
+
+            <!-- EMI Calculator -->
+            <div class="calc-panel" id="calc-emi">
+              <div class="grid-2">
+                <div class="calc-inputs">
+                  <div class="form-group">
+                    <label for="emiPrincipal">Loan Amount (₹)</label>
+                    <input type="number" id="emiPrincipal" class="form-control tabular-nums" value="1500000" min="1000" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="emiRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="emiRate" class="form-control tabular-nums" value="9.2" min="1" max="35" step="0.1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="emiYears">Loan Tenure (Years)</label>
+                    <input type="number" id="emiYears" class="form-control tabular-nums" value="7" min="1" max="40" step="1" />
+                  </div>
+                </div>
+                <div class="calc-result-box" id="emiResultBox"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="workspace-footer">
+        <p><strong>Investify</strong> &bull; Digital Financial Literacy &amp; Investment Simulator (BBA Final-Year Project — Stage 1 Frontend)</p>
+        <p>Sample data only &bull; Not connected to real stock exchanges &bull; Stage 2: Python Flask + SQLite</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODALS (Capital Manager, Lesson Quiz, Certificate)
+       ================================================================= -->
+  <!-- Quick Capital Modal -->
+  <div class="modal-backdrop" id="capitalModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="sector-pill">Custom Virtual Funds</span>
+          <h3>Manage Cash Balance</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="capitalModal">&times;</button>
+      </div>
+      <form id="modalWalletForm" class="modal-body" novalidate>
+        <p>Current virtual cash: <strong class="tabular-nums" id="modalWalletCurrent">₹0.00</strong></p>
+        <div class="form-group">
+          <label for="modalWalletAction">Action</label>
+          <select id="modalWalletAction" class="form-control">
+            <option value="DEPOSIT">Add Funds (Deposit)</option>
+            <option value="SET">Set Exact Balance</option>
+            <option value="WITHDRAW">Withdraw Funds</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modalWalletAmount">Enter Any Amount (₹)</label>
+          <input type="number" id="modalWalletAmount" class="form-control tabular-nums" value="500000" min="1" step="any" required />
+          <div class="quick-chip-row">
+            <button type="button" class="mini-chip" data-mw-amt="100000">1L</button>
+            <button type="button" class="mini-chip" data-mw-amt="500000">5L</button>
+            <button type="button" class="mini-chip" data-mw-amt="1000000">10L</button>
+            <button type="button" class="mini-chip" data-mw-amt="10000000">1Cr</button>
+          </div>
+        </div>
+        <p class="form-error" id="modalWalletError" hidden></p>
+        <div class="modal-footer-inline">
+          <button type="button" class="btn btn-secondary" data-close-modal="capitalModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Apply Amount</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lesson Modal -->
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="sector-pill" id="lessonCategory">Basics</span>
+          <h3 id="lessonTitle">Module Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="lessonModal">&times;</button>
+      </div>
+      <div class="modal-body" id="lessonBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="lessonModal">Close</button>
+        <button type="button" class="btn btn-primary" id="lessonCompleteBtn">Mark Module Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Certificate Preview Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Academic Completion Certificate Preview</h3>
+        <button type="button" class="modal-close" data-close-modal="certModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="certificate-box">
+          <span class="cert-ribbon">INVESTIFY &bull; ACADEMIC ACHIEVEMENT</span>
+          <p class="cert-kicker">CERTIFICATE OF FINANCIAL LITERACY</p>
+          <h2 id="certStudentName">Student Name</h2>
+          <p class="cert-text" id="certProgressDesc">Has completed financial literacy modules in the Digital Financial Literacy and Investment Simulator (BBA Final-Year Project).</p>
+          <div class="cert-meta">
+            <div><small>Account ID</small><strong id="certAccountId">@bba_student</strong></div>
+            <div><small>Date</small><strong id="certDate">2026</strong></div>
+            <div><small>Modules Done</small><strong id="certScore">0 / 8</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="certModal">Close</button>
+        <button type="button" class="btn btn-primary" id="printCertBtn">Print Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Video Lesson Player Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-dialog modal-video">
+      <div class="modal-header">
+        <div>
+          <span class="sector-pill" id="vidModalMeta">Video Lesson</span>
+          <h3 id="vidModalTitle">Lesson Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="videoCloseBtn" aria-label="Close video player">&times;</button>
+      </div>
+      <div class="video-stage">
+        <div class="video-screen" id="videoScreen">
+          <div class="video-slide-badge" id="vidSlideBadge">Scene 1 / 4</div>
+          <div class="video-visual" id="vidVisual"></div>
+          <div class="video-caption-bar" id="vidCaption">Captions appear here...</div>
+        </div>
+        <div class="video-timeline">
+          <div class="video-progress-track" id="vidProgressTrack">
+            <div class="video-progress-fill" id="vidProgressFill" style="width:25%"></div>
+          </div>
+        </div>
+        <div class="video-controls">
+          <div class="vc-left">
+            <button type="button" class="vc-btn" id="vidPrevBtn" title="Previous scene">&laquo; Prev</button>
+            <button type="button" class="vc-btn vc-play" id="vidPlayPauseBtn">▶ Play</button>
+            <button type="button" class="vc-btn" id="vidNextBtn" title="Next scene">Next &raquo;</button>
+            <span class="vc-time" id="vidTimeLabel">0:00 / 0:24</span>
+          </div>
+          <div class="vc-right">
+            <button type="button" class="vc-btn" id="vidVoiceBtn" title="Toggle spoken voice narration">🔇 Voice Off</button>
+            <button type="button" class="vc-btn" id="vidSpeedBtn" title="Change playback speed">1x</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer video-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="vidExternalLink">Watch Full Video on YouTube ↗</a>
+        <button type="button" class="btn btn-primary btn-sm" id="vidMarkWatchedBtn">Mark Watched (+50 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
